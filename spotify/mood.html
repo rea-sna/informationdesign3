@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify 感情分布マップ（ムード分析）</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="mood.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                感情分布マップ（K-Popのみ）
+            </h1>
+        </header>
+
+        <div class="chart-container">
+            <div id="chart"></div>
+
+            <div class="legend-container">
+                <h3>ジャンル</h3>
+                <div id="legend"></div>
+            </div>
+        </div>
+
+        <div class="info-bar">
+            <div class="info-item">
+                <span class="info-label">総曲数</span>
+                <span class="info-value" id="total-tracks">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">ジャンル数</span>
+                <span class="info-value" id="genre-count">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">平均Valence</span>
+                <span class="info-value" id="avg-valence">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">平均Energy</span>
+                <span class="info-value" id="avg-energy">-</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="mood.js"></script>
+</body>
+
+</html>

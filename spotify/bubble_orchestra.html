@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Orchestra - Spotify Key Visualization</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link rel="stylesheet" href="bubble_orchestra.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Bubble Orchestra</h1>
+            <p class="subtitle">12のキーに集まる楽曲たち - テンポで振動する音楽の可視化</p>
+        </header>
+
+        <div class="chart-container">
+            <div id="chart"></div>
+            <div id="song-info" class="song-info">
+                <span class="song-name">楽曲にホバーしてください</span>
+            </div>
+        </div>
+
+        <div class="legend-container">
+            <div class="mode-legend">
+                <h3>Mode</h3>
+                <div class="legend-item">
+                    <div class="legend-color major"></div>
+                    <span>Major (長調)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color minor"></div>
+                    <span>Minor (短調)</span>
+                </div>
+            </div>
+            <div class="size-legend">
+                <h3>Size = Popularity</h3>
+                <div class="size-examples">
+                    <div class="size-item">
+                        <svg width="20" height="20"><circle cx="10" cy="10" r="4" fill="#888"></circle></svg>
+                        <span>Low</span>
+                    </div>
+                    <div class="size-item">
+                        <svg width="30" height="30"><circle cx="15" cy="15" r="10" fill="#888"></circle></svg>
+                        <span>High</span>
+                    </div>
+                </div>
+            </div>
+            <div class="vibration-legend">
+                <h3>Vibration = Tempo</h3>
+                <p>速い曲ほど激しく振動します</p>
+            </div>
+        </div>
+
+        <div class="info-bar">
+            <div class="info-item">
+                <span class="info-label">総曲数</span>
+                <span class="info-value" id="total-tracks">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Major曲</span>
+                <span class="info-value" id="major-count">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Minor曲</span>
+                <span class="info-value" id="minor-count">-</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">平均Tempo</span>
+                <span class="info-value" id="avg-tempo">-</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="bubble_orchestra.js"></script>
+</body>
+
+</html>
